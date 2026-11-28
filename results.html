@@ -32,7 +32,6 @@
             box-sizing: border-box;
         }
 
-        /* Top Navigation Bar */
         .navbar {
             width: 100%;
             max-width: 800px;
@@ -105,6 +104,13 @@
             color: var(--accent);
         }
 
+        .status-msg {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px 0;
+            font-size: 15px;
+        }
+
         .tournament-block {
             border-top: 1px solid #3d3d4e;
             padding-top: 20px;
@@ -131,7 +137,6 @@
             color: var(--text-muted);
         }
 
-        /* 4-Player Group Styles */
         .group-card {
             background-color: #1a1a1a;
             border-radius: 8px;
@@ -171,7 +176,6 @@
             color: #ffe082;
         }
 
-        /* Two-Column Pairs Styles */
         .pairs-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -232,31 +236,83 @@
         <strong>*</strong> Players marked with an * are not on Discord and need to be notified of their teams in game
     </div>
 
-    <!-- =====================================================================
-         PASTE NEW TOURNAMENT RESULTS DIRECTLY BELOW THIS LINE
-         ===================================================================== -->
-
-    <div class="tournament-block">
-        <div class="tournament-header">
-            <h3>🏆 Example: Unity's 2nd Randomized Tournament (4-Player Teams)</h3>
-            <span class="tournament-date">Sample Entry</span>
-        </div>
-        <div class="group-card">
-            <div class="group-title">Team 1</div>
-            <div class="group-members">
-                <div class="member-badge captain">🐋 WhaleA</div>
-                <div class="member-badge">DolphinA</div>
-                <div class="member-badge">DolphinB*</div>
-                <div class="member-badge">DolphinC</div>
-            </div>
-        </div>
+    <div id="publishedList">
+        <div class="status-msg">⏳ Loading published tournaments...</div>
     </div>
-
-    <!-- =====================================================================
-         END OF PUBLISHED RESULTS
-         ===================================================================== -->
-
 </div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxEPDFsHtnuUbCrv5t4VuGqmzW-jrVfcvealKFQdoBC2SVh7BgYHtbDBVC9_RG179b/exec";
+
+    async function loadResults() {
+        const container = document.getElementById('publishedList');
+
+        if (GOOGLE_SCRIPT_URL === "YOUR_WEB_APP_URL_HERE") {
+            container.innerHTML = `<div class="status-msg">⚠️ Please add your Google Apps Script Web App URL to results.html.</div>`;
+            return;
+        }
+
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL);
+            const result = await response.json();
+
+            if (result.status !== "success" || result.entries.length === 0) {
+                container.innerHTML = `<div class="status-msg">No tournaments published yet!</div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+
+            result.entries.forEach(entry => {
+                const modeLabel = entry.mode === 'group' ? '4-Player Teams' : '2v2 Pairs';
+                let contentHTML = "";
+
+                if (entry.mode === 'group') {
+                    entry.data.forEach((team, idx) => {
+                        const badges = team.map(member =>
+                            `<div class="member-badge ${member.isCaptain ? 'captain' : ''}">${member.isCaptain ? '🐋 ' : ''}${member.name}</div>`
+                        ).join('');
+
+                        contentHTML += `
+                            <div class="group-card">
+                                <div class="group-title">Team ${idx + 1}</div>
+                                <div class="group-members">${badges}</div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    const pairRows = entry.data.map(pair => {
+                        const p1 = pair[0];
+                        const p2 = pair[1];
+                        return `
+                            <div class="pair-row">
+                                <span class="${p1.isCaptain ? 'captain-text' : ''}">${p1.isCaptain ? '🐋 ' : ''}${p1.name}</span>
+                                <span class="pair-dash">⚡</span>
+                                <span class="${p2.isCaptain ? 'captain-text' : ''}">${p2.isCaptain ? '🐋 ' : ''}${p2.name}</span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    contentHTML = `<div class="pairs-grid">${pairRows}</div>`;
+                }
+
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="tournament-block">
+                        <div class="tournament-header">
+                            <h3>🏆 ${entry.title} (${modeLabel})</h3>
+                            <span class="tournament-date">Published: ${entry.date}</span>
+                        </div>
+                        ${contentHTML}
+                    </div>
+                `);
+            });
+        } catch (err) {
+            container.innerHTML = `<div class="status-msg">❌ Failed to load results: ${err.message}</div>`;
+        }
+    }
+
+    loadResults();
+</script>
 
 </body>
 </html>
