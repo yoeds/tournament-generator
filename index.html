@@ -657,7 +657,7 @@
 
         resultsContainer.insertAdjacentHTML('beforeend', `
             <div class="copy-wrapper">
-                <button class="action-btn copy-btn" onclick="copyTeamsToClipboard()">📋 Copy ${entityName} for Discord</button>
+                <button class="action-btn copy-btn" onclick="copyTeamsToClipboard()">📋 Copy ${entityName} to Clipboard</button>
 
                 <div class="publish-box">
                     <div class="publish-box-title">🌐 Publish Directly to Results Page</div>
@@ -684,7 +684,7 @@
         navigator.clipboard.writeText(textToCopy).then(() => {
             const btn = document.querySelector('.copy-btn');
             const originalText = btn.innerText;
-            btn.innerText = '✅ Copied for Discord!';
+            btn.innerText = '✅ Copied to Clipboard!';
             setTimeout(() => {
                 btn.innerText = originalText;
             }, 2000);
