@@ -56,3 +56,698 @@
             padding: 8px 16px;
             border-radius: 8px;
             transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: #2a2a35;
+        }
+
+        .nav-link.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--text);
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--gold);
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: #1e1e24;
+            color: var(--text-muted);
+            border: 2px solid #3d3d4e;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 71, 87, 0.15);
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .input-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 650px) {
+            .input-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--gold);
+        }
+
+        textarea, input[type="text"], input[type="password"] {
+            width: 100%;
+            background: var(--bg-color);
+            border: 2px solid #3d3d4e;
+            border-radius: 8px;
+            color: var(--text);
+            padding: 12px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .discord-note {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .discord-note strong {
+            color: var(--accent);
+        }
+
+        .action-btn {
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background: var(--accent-hover);
+        }
+
+        .action-btn:disabled {
+            background: #4a4a5a;
+            cursor: not-allowed;
+        }
+
+        .slots-container {
+            margin-top: 25px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .slot-window {
+            height: 60px;
+            background: var(--reel-bg);
+            border: 3px solid var(--gold);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8);
+        }
+
+        .slot-reel {
+            position: absolute;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.1s linear;
+        }
+
+        .slot-item {
+            height: 60px;
+            line-height: 60px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 5px;
+            box-sizing: border-box;
+        }
+
+        .results-container {
+            margin-top: 25px;
+            border-top: 1px solid #3d3d4e;
+            padding-top: 20px;
+        }
+
+        .group-card {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .group-title {
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .group-members {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .member-badge {
+            background: #2a2a35;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 14px;
+            flex: 1 1 calc(25% - 10px);
+            min-width: 110px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .member-badge.captain {
+            border: 1px solid var(--gold);
+            color: #ffe082;
+        }
+
+        .pairs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 700px) {
+            .pairs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pair-row {
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid var(--gold);
+            box-sizing: border-box;
+        }
+
+        .pair-row span:nth-child(1),
+        .pair-row span:nth-child(3) {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .pair-row span:nth-child(1) { text-align: right; }
+        .pair-row span:nth-child(3) { text-align: left; }
+
+        .captain-text {
+            color: #ffe082;
+            font-weight: bold !important;
+        }
+
+        .pair-dash {
+            flex: 0 0 auto;
+            padding: 0 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .copy-wrapper {
+            grid-column: 1 / -1;
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .copy-btn {
+            background: #2ed573;
+        }
+
+        .copy-btn:hover {
+            background: #26af5f;
+        }
+
+        .publish-box {
+            background: #1a1a1a;
+            border: 1px solid #3d3d4e;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .publish-box-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .publish-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .publish-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .publish-btn {
+            background: #1e90ff;
+        }
+
+        .publish-btn:hover {
+            background: #3742fa;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-link active">🎰 Team Generator</a>
+    <a href="results.html" class="nav-link">📜 Published Results</a>
+</nav>
+
+<div class="container">
+    <h1>🎰 Tournament Team Generator 🎰</h1>
+    <h2 id="subheadText">Groups of 4 • Fair Whale Distribution</h2>
+    <h3>Unity's Randomized Tournament Events</h3>
+
+    <div class="tabs">
+        <button class="tab-btn active" id="tabGroup" onclick="setMode('group')">👥 Group of 4</button>
+        <button class="tab-btn" id="tabPair" onclick="setMode('pair')">⚡ Pairs (2v2)</button>
+    </div>
+
+    <div class="input-section">
+        <div class="input-group">
+            <label for="captainsInput">🐋 Large-Tailed Dolphins (Distributed evenly):</label>
+            <textarea id="captainsInput" placeholder="Enter the whales here, 1 per line...&#10;WhaleA&#10;WhaleB*&#10;..."></textarea>
+        </div>
+        <div class="input-group">
+            <label for="playersInput">👥 Remaining Players Pool:</label>
+            <textarea id="playersInput" placeholder="Enter non-whales here, 1 per line...&#10;DolphinA&#10;DolphinB*&#10;DolphinC&#10;..."></textarea>
+        </div>
+    </div>
+
+    <div class="discord-note">
+        <strong>*</strong> Players marked with an * are not on Discord and need to be notified of their teams in game
+    </div>
+
+    <button id="spinBtn" class="action-btn" onclick="generateTeams()">Spin Reels & Draft Teams</button>
+
+    <div class="slots-container" id="slotsContainer" style="display: none;"></div>
+    <div class="results-container" id="resultsContainer" style="display: none;"></div>
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxEPDFsHtnuUbCrv5t4VuGqmzW-jrVfcvealKFQdoBC2SVh7BgYHtbDBVC9_RG179b/exec";
+
+    let currentMode = 'group';
+    let globalGeneratedGroups = [];
+    let globalCaptains = [];
+
+    function setMode(mode) {
+        currentMode = mode;
+
+        document.getElementById('tabGroup').classList.toggle('active', mode === 'group');
+        document.getElementById('tabPair').classList.toggle('active', mode === 'pair');
+
+        document.getElementById('subheadText').innerText = mode === 'group'
+            ? 'Groups of 4 • Fair Whale Distribution'
+            : 'Pairs (2v2) • Fair Whale Distribution';
+        document.getElementById('spinBtn').innerText = mode === 'group'
+            ? 'Spin Reels & Draft Teams'
+            : 'Spin Reels & Draft Pairs';
+
+        document.getElementById('resultsContainer').style.display = 'none';
+        document.getElementById('slotsContainer').style.display = 'none';
+        document.getElementById('resultsContainer').innerHTML = '';
+    }
+
+    function generateTeams() {
+        const captainsRaw = document.getElementById('captainsInput').value;
+        const playersRaw = document.getElementById('playersInput').value;
+
+        const captains = captainsRaw.split('\n').map(n => n.trim()).filter(n => n.length > 0);
+        const players = playersRaw.split('\n').map(n => n.trim()).filter(n => n.length > 0);
+
+        globalCaptains = captains;
+        const targetTeamSize = currentMode === 'group' ? 4 : 2;
+
+        if (captains.length === 0 && players.length < targetTeamSize) {
+            alert(`Please enter at least ${targetTeamSize} players total!`);
+            return;
+        }
+
+        const spinBtn = document.getElementById('spinBtn');
+        const slotsContainer = document.getElementById('slotsContainer');
+        const resultsContainer = document.getElementById('resultsContainer');
+
+        spinBtn.disabled = true;
+        resultsContainer.style.display = 'none';
+        resultsContainer.innerHTML = '';
+        resultsContainer.className = currentMode === 'pair'
+            ? 'results-container pairs-grid'
+            : 'results-container';
+
+        globalGeneratedGroups = [];
+
+        const shuffle = (array) => {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        };
+
+        const shuffledCaptains = shuffle(captains);
+        const shuffledPlayers = shuffle(players);
+
+        const totalPlayersCount = captains.length + players.length;
+        const totalTeams = Math.max(1, Math.ceil(totalPlayersCount / targetTeamSize));
+
+        const groups = [];
+        for (let i = 0; i < totalTeams; i++) {
+            groups.push([]);
+        }
+
+        shuffledCaptains.forEach((cap, idx) => {
+            const targetTeam = idx % totalTeams;
+            groups[targetTeam].push(cap);
+        });
+
+        let teamIdx = 0;
+        shuffledPlayers.forEach(player => {
+            while (groups[teamIdx].length >= targetTeamSize) {
+                teamIdx = (teamIdx + 1) % totalTeams;
+            }
+            groups[teamIdx].push(player);
+            teamIdx = (teamIdx + 1) % totalTeams;
+        });
+
+        groups.forEach(group => {
+            while (group.length < targetTeamSize) {
+                group.push('TBD / EMPTY');
+            }
+        });
+
+        globalGeneratedGroups = groups;
+        const maxTeamSize = Math.max(...groups.map(g => g.length));
+
+        slotsContainer.style.display = 'grid';
+        slotsContainer.style.gridTemplateColumns = `repeat(${maxTeamSize}, 1fr)`;
+        slotsContainer.innerHTML = '';
+
+        const reels = [];
+        for (let r = 0; r < maxTeamSize; r++) {
+            const windowDiv = document.createElement('div');
+            windowDiv.className = 'slot-window';
+            windowDiv.innerHTML = `<div class="slot-reel" id="reel${r + 1}"></div>`;
+            slotsContainer.appendChild(windowDiv);
+            reels.push(windowDiv.querySelector('.slot-reel'));
+        }
+
+        const masterPool = [...captains, ...players];
+        if (masterPool.length === 0) masterPool.push('Player');
+
+        const repeatCount = 3;
+        const extendedList = [];
+        for (let r = 0; r < repeatCount; r++) {
+            extendedList.push(...masterPool);
+        }
+
+        reels.forEach(reel => {
+            reel.innerHTML = extendedList.map(name => `<div class="slot-item">${name}</div>`).join('');
+        });
+
+        let currentGroupIndex = 0;
+
+        function animateNextGroup() {
+            if (currentGroupIndex >= groups.length) {
+                spinBtn.disabled = false;
+                slotsContainer.style.display = 'none';
+                renderFinalResults();
+                return;
+            }
+
+            const activeGroup = groups[currentGroupIndex];
+            const itemHeight = 60;
+            const targetIndices = [];
+
+            reels.forEach((reel, rIdx) => {
+                if (rIdx < activeGroup.length) {
+                    const memberName = activeGroup[rIdx];
+                    let baseIdx = masterPool.indexOf(memberName);
+                    if (baseIdx === -1) baseIdx = 0;
+
+                    const targetIdx = baseIdx + (masterPool.length * 2);
+                    targetIndices.push(targetIdx);
+                    reel.parentElement.style.display = 'flex';
+                    reel.children[targetIdx].innerText = memberName;
+                } else {
+                    reel.parentElement.style.display = 'none';
+                    targetIndices.push(0);
+                }
+            });
+
+            let speed = 25;
+            let offsets = new Array(reels.length).fill(0);
+            const finalOffsets = targetIndices.map(idx => -(idx * itemHeight));
+
+            let spinTimer = setInterval(() => {
+                let allDone = true;
+
+                reels.forEach((reel, i) => {
+                    if (i < activeGroup.length) {
+                        offsets[i] -= (speed + (i * 6));
+                        if (offsets[i] <= finalOffsets[i]) {
+                            offsets[i] = finalOffsets[i];
+                        } else {
+                            allDone = false;
+                        }
+                        reel.style.transform = `translateY(${offsets[i]}px)`;
+                    }
+                });
+
+                if (allDone) {
+                    clearInterval(spinTimer);
+                    resultsContainer.style.display = currentMode === 'pair' ? 'grid' : 'block';
+
+                    if (currentMode === 'group') {
+                        const membersHTML = activeGroup.map((name) => {
+                            const isCaptain = globalCaptains.includes(name);
+                            return `<div class="member-badge ${isCaptain ? 'captain' : ''}">${isCaptain ? '🐋 ' : ''}${name}</div>`;
+                        }).join('');
+
+                        resultsContainer.insertAdjacentHTML('beforeend', `
+                            <div class="group-card">
+                                <div class="group-title">Team ${currentGroupIndex + 1}</div>
+                                <div class="group-members">
+                                    ${membersHTML}
+                                </div>
+                            </div>
+                        `);
+                    } else {
+                        const p1 = activeGroup[0];
+                        const p2 = activeGroup[1];
+                        const isCap1 = globalCaptains.includes(p1);
+                        const isCap2 = globalCaptains.includes(p2);
+
+                        resultsContainer.insertAdjacentHTML('beforeend', `
+                            <div class="pair-row">
+                                <span class="${isCap1 ? 'captain-text' : ''}">${isCap1 ? '🐋 ' : ''}${p1}</span>
+                                <span class="pair-dash">⚡</span>
+                                <span class="${isCap2 ? 'captain-text' : ''}">${isCap2 ? '🐋 ' : ''}${p2}</span>
+                            </div>
+                        `);
+                    }
+
+                    currentGroupIndex++;
+                    setTimeout(animateNextGroup, 1000);
+                }
+            }, 16);
+        }
+
+        animateNextGroup();
+    }
+
+    function renderFinalResults() {
+        const resultsContainer = document.getElementById('resultsContainer');
+        const entityName = currentMode === 'group' ? 'Teams' : 'Pairs';
+
+        resultsContainer.insertAdjacentHTML('beforeend', `
+            <div class="copy-wrapper">
+                <button class="action-btn copy-btn" onclick="copyTeamsToClipboard()">📋 Copy ${entityName} to Clipboard</button>
+
+                <div class="publish-box">
+                    <div class="publish-box-title">🌐 Publish Directly to Results Page</div>
+                    <div class="publish-inputs">
+                        <input type="text" id="tournamentTitleInput" placeholder="Tournament Name (e.g., Unity's 3rd Tournament)">
+                        <input type="password" id="adminPinInput" placeholder="Admin Password">
+                    </div>
+                    <button id="publishBtn" class="action-btn publish-btn" onclick="publishToGoogleSheets()">🚀 Publish Live to Website</button>
+                </div>
+            </div>
+        `);
+    }
+
+    function copyTeamsToClipboard() {
+        if (globalGeneratedGroups.length === 0) return;
+
+        const entityName = currentMode === 'group' ? 'Team' : 'Pair';
+        let textToCopy = `🎰 Tournament ${entityName}s 🎰\n`;
+
+        globalGeneratedGroups.forEach((group, index) => {
+            textToCopy += `\n${entityName} ${index + 1}: ${group.join(', ')}`;
+        });
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const btn = document.querySelector('.copy-btn');
+            const originalText = btn.innerText;
+            btn.innerText = '✅ Copied to Clipboard!';
+            setTimeout(() => {
+                btn.innerText = originalText;
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy text: ', err);
+            alert('Failed to copy to clipboard. Please check browser permissions.');
+        });
+    }
+
+    async function publishToGoogleSheets() {
+        const titleInput = document.getElementById('tournamentTitleInput').value.trim();
+        const pinInput = document.getElementById('adminPinInput').value.trim();
+        const publishBtn = document.getElementById('publishBtn');
+
+        if (!titleInput) {
+            alert("Please enter a Tournament Name before publishing!");
+            return;
+        }
+        if (!pinInput) {
+            alert("Please enter the Admin Password!");
+            return;
+        }
+
+        const formattedGroups = globalGeneratedGroups.map(group =>
+            group.map(name => ({
+                name: name,
+                isCaptain: globalCaptains.includes(name)
+            }))
+        );
+
+        const payload = {
+            pin: pinInput,
+            date: new Date().toISOString(),
+            title: titleInput,
+            mode: currentMode,
+            data: formattedGroups
+        };
+
+        publishBtn.disabled = true;
+        publishBtn.innerText = "⏳ Publishing...";
+
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+
+            if (result.status === "success") {
+                publishBtn.style.background = "#2ed573";
+                publishBtn.innerText = "✅ Published! Live on Results Page";
+            } else {
+                alert("Error: " + result.message);
+                publishBtn.disabled = false;
+                publishBtn.innerText = "🚀 Publish Live to Website";
+            }
+        } catch (err) {
+            alert("Network error while publishing: " + err.message);
+            publishBtn.disabled = false;
+            publishBtn.innerText = "🚀 Publish Live to Website";
+        }
+    }
+</script>
+
+</body>
+</html>
