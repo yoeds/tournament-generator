@@ -101,10 +101,6 @@
             font-style: italic;
         }
 
-        .discord-note strong {
-            color: var(--accent);
-        }
-
         .status-msg {
             text-align: center;
             color: var(--text-muted);
@@ -217,10 +213,6 @@
             border-left: 4px solid var(--gold);
         }
 
-        .group-card:last-child {
-            margin-bottom: 0;
-        }
-
         .group-title {
             font-weight: bold;
             color: var(--gold);
@@ -295,6 +287,24 @@
             text-align: center;
             font-size: 18px;
         }
+
+        .copy-btn {
+            width: 100%;
+            background: #2ed573;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #26af5f;
+        }
     </style>
 </head>
 <body>
@@ -309,7 +319,7 @@
     <h2>Official Randomized Teams & Pairs</h2>
 
     <div class="discord-note">
-        <strong>*</strong> Players marked with an * are not on Discord and need to be notified of their teams in game
+        🔕 Players marked with 🔕 are not on Discord and need to be notified of their teams in game
     </div>
 
     <div id="publishedList">
@@ -319,6 +329,11 @@
 
 <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxEPDFsHtnuUbCrv5t4VuGqmzW-jrVfcvealKFQdoBC2SVh7BgYHtbDBVC9_RG179b/exec";
+    let loadedEntries = [];
+
+    function sanitizeDisplayName(name) {
+        return String(name).replace(/\s*\*+/g, " 🔕").trim();
+    }
 
     function formatLocalDateTime(rawDate) {
         const parsed = new Date(rawDate);
@@ -341,6 +356,30 @@
         headerBtn.setAttribute('aria-expanded', String(!isCollapsed));
     }
 
+    function copyPublishedEntry(entryIndex, btnElement) {
+        const entry = loadedEntries[entryIndex];
+        if (!entry) return;
+
+        const entityName = entry.mode === 'group' ? 'Team' : 'Pair';
+        let textToCopy = `🎰 ${entry.title} (${entityName}s) 🎰\n`;
+
+        entry.data.forEach((group, idx) => {
+            const names = group.map(member => sanitizeDisplayName(member.name)).join(', ');
+            textToCopy += `\n${entityName} ${idx + 1}: ${names}`;
+        });
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalText = btnElement.innerText;
+            btnElement.innerText = '✅ Copied to Clipboard!';
+            setTimeout(() => {
+                btnElement.innerText = originalText;
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy text: ', err);
+            alert('Failed to copy to clipboard. Please check browser permissions.');
+        });
+    }
+
     async function loadResults() {
         const container = document.getElementById('publishedList');
 
@@ -353,19 +392,22 @@
                 return;
             }
 
+            loadedEntries = result.entries;
             container.innerHTML = "";
 
             result.entries.forEach((entry, entryIndex) => {
                 const isLatest = entryIndex === 0;
                 const modeLabel = entry.mode === 'group' ? '4-Player Teams' : '2v2 Pairs';
+                const entityPlural = entry.mode === 'group' ? 'Teams' : 'Pairs';
                 const formattedTime = formatLocalDateTime(entry.date);
                 let contentHTML = "";
 
                 if (entry.mode === 'group') {
                     entry.data.forEach((team, idx) => {
-                        const badges = team.map(member =>
-                            `<div class="member-badge ${member.isCaptain ? 'captain' : ''}">${member.isCaptain ? '🐋 ' : ''}${member.name}</div>`
-                        ).join('');
+                        const badges = team.map(member => {
+                            const cleanName = sanitizeDisplayName(member.name);
+                            return `<div class="member-badge ${member.isCaptain ? 'captain' : ''}">${member.isCaptain ? '🐋 ' : ''}${cleanName}</div>`;
+                        }).join('');
 
                         contentHTML += `
                             <div class="group-card">
@@ -378,11 +420,13 @@
                     const pairRows = entry.data.map(pair => {
                         const p1 = pair[0];
                         const p2 = pair[1];
+                        const cleanName1 = sanitizeDisplayName(p1.name);
+                        const cleanName2 = sanitizeDisplayName(p2.name);
                         return `
                             <div class="pair-row">
-                                <span class="${p1.isCaptain ? 'captain-text' : ''}">${p1.isCaptain ? '🐋 ' : ''}${p1.name}</span>
+                                <span class="${p1.isCaptain ? 'captain-text' : ''}">${p1.isCaptain ? '🐋 ' : ''}${cleanName1}</span>
                                 <span class="pair-dash">⚡</span>
-                                <span class="${p2.isCaptain ? 'captain-text' : ''}">${p2.isCaptain ? '🐋 ' : ''}${p2.name}</span>
+                                <span class="${p2.isCaptain ? 'captain-text' : ''}">${p2.isCaptain ? '🐋 ' : ''}${cleanName2}</span>
                             </div>
                         `;
                     }).join('');
@@ -411,6 +455,7 @@
                         </button>
                         <div class="tournament-body">
                             ${contentHTML}
+                            <button type="button" class="copy-btn" onclick="copyPublishedEntry(${entryIndex}, this)">📋 Copy ${entityPlural} to Clipboard</button>
                         </div>
                     </div>
                 `);
