@@ -190,10 +190,6 @@
             font-style: italic;
         }
 
-        .discord-note strong {
-            color: var(--accent);
-        }
-
         .action-btn {
             width: 100%;
             background: var(--accent);
@@ -420,16 +416,16 @@
     <div class="input-section">
         <div class="input-group">
             <label for="captainsInput">🐋 Large-Tailed Dolphins (Distributed evenly):</label>
-            <textarea id="captainsInput" placeholder="Enter the whales here, 1 per line...&#10;WhaleA&#10;WhaleB*&#10;..."></textarea>
+            <textarea id="captainsInput" placeholder="Enter the whales here, 1 per line...&#10;WhaleA&#10;WhaleB 🔕&#10;..."></textarea>
         </div>
         <div class="input-group">
             <label for="playersInput">👥 Remaining Players Pool:</label>
-            <textarea id="playersInput" placeholder="Enter non-whales here, 1 per line...&#10;DolphinA&#10;DolphinB*&#10;DolphinC&#10;..."></textarea>
+            <textarea id="playersInput" placeholder="Enter non-whales here, 1 per line...&#10;DolphinA&#10;DolphinB 🔕&#10;DolphinC&#10;..."></textarea>
         </div>
     </div>
 
     <div class="discord-note">
-        <strong>*</strong> Players marked with an * are not on Discord and need to be notified of their teams in game
+        🔕 Players marked with 🔕 are not on Discord and need to be notified of their teams in game (tip: typing * auto-converts to 🔕)
     </div>
 
     <button id="spinBtn" class="action-btn" onclick="generateTeams()">Spin Reels & Draft Teams</button>
@@ -444,6 +440,12 @@
     let currentMode = 'group';
     let globalGeneratedGroups = [];
     let globalCaptains = [];
+
+    function normalizePlayerName(rawName) {
+        const trimmed = rawName.trim();
+        if (!trimmed) return "";
+        return trimmed.replace(/\s*\*+/g, " 🔕").trim();
+    }
 
     function setMode(mode) {
         currentMode = mode;
@@ -467,8 +469,8 @@
         const captainsRaw = document.getElementById('captainsInput').value;
         const playersRaw = document.getElementById('playersInput').value;
 
-        const captains = captainsRaw.split('\n').map(n => n.trim()).filter(n => n.length > 0);
-        const players = playersRaw.split('\n').map(n => n.trim()).filter(n => n.length > 0);
+        const captains = captainsRaw.split('\n').map(normalizePlayerName).filter(n => n.length > 0);
+        const players = playersRaw.split('\n').map(normalizePlayerName).filter(n => n.length > 0);
 
         globalCaptains = captains;
         const targetTeamSize = currentMode === 'group' ? 4 : 2;
