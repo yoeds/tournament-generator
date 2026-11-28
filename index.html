@@ -34,7 +34,6 @@
             box-sizing: border-box;
         }
 
-        /* Top Navigation Bar */
         .navbar {
             width: 100%;
             max-width: 800px;
@@ -161,20 +160,23 @@
             color: var(--gold);
         }
 
-        textarea {
+        textarea, input[type="text"], input[type="password"] {
             width: 100%;
-            height: 130px;
             background: var(--bg-color);
             border: 2px solid #3d3d4e;
             border-radius: 8px;
             color: var(--text);
             padding: 12px;
             font-size: 14px;
-            resize: vertical;
             box-sizing: border-box;
         }
 
-        textarea:focus {
+        textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        textarea:focus, input:focus {
             outline: none;
             border-color: var(--accent);
         }
@@ -330,13 +332,8 @@
             font-weight: 500;
         }
 
-        .pair-row span:nth-child(1) {
-            text-align: right;
-        }
-
-        .pair-row span:nth-child(3) {
-            text-align: left;
-        }
+        .pair-row span:nth-child(1) { text-align: right; }
+        .pair-row span:nth-child(3) { text-align: left; }
 
         .captain-text {
             color: #ffe082;
@@ -354,13 +351,8 @@
             grid-column: 1 / -1;
             margin-top: 15px;
             display: flex;
-            gap: 10px;
-        }
-
-        @media (max-width: 600px) {
-            .copy-wrapper {
-                flex-direction: column;
-            }
+            flex-direction: column;
+            gap: 15px;
         }
 
         .copy-btn {
@@ -369,6 +361,34 @@
 
         .copy-btn:hover {
             background: #26af5f;
+        }
+
+        .publish-box {
+            background: #1a1a1a;
+            border: 1px solid #3d3d4e;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .publish-box-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .publish-inputs {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .publish-inputs {
+                grid-template-columns: 1fr;
+            }
         }
 
         .publish-btn {
@@ -419,6 +439,8 @@
 </div>
 
 <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxEPDFsHtnuUbCrv5t4VuGqmzW-jrVfcvealKFQdoBC2SVh7BgYHtbDBVC9_RG179b/exec";
+
     let currentMode = 'group';
     let globalGeneratedGroups = [];
     let globalCaptains = [];
@@ -636,7 +658,15 @@
         resultsContainer.insertAdjacentHTML('beforeend', `
             <div class="copy-wrapper">
                 <button class="action-btn copy-btn" onclick="copyTeamsToClipboard()">📋 Copy ${entityName} for Discord</button>
-                <button class="action-btn publish-btn" onclick="copyPublishHTML()">🌐 Copy HTML for Results Page</button>
+
+                <div class="publish-box">
+                    <div class="publish-box-title">🌐 Publish Directly to Results Page</div>
+                    <div class="publish-inputs">
+                        <input type="text" id="tournamentTitleInput" placeholder="Tournament Name (e.g., Unity's 3rd Tournament)">
+                        <input type="password" id="adminPinInput" placeholder="Admin Password">
+                    </div>
+                    <button id="publishBtn" class="action-btn publish-btn" onclick="publishToGoogleSheets()">🚀 Publish Live to Website</button>
+                </div>
             </div>
         `);
     }
@@ -661,57 +691,63 @@
         });
     }
 
-    function copyPublishHTML() {
-        if (globalGeneratedGroups.length === 0) return;
-
-        const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-        const modeTitle = currentMode === 'group' ? '4-Player Teams' : '2v2 Pairs';
-        let cardsHTML = '';
-
-        if (currentMode === 'group') {
-            globalGeneratedGroups.forEach((group, index) => {
-                const members = group.map(name => {
-                    const isCap = globalCaptains.includes(name);
-                    return `<div class="member-badge ${isCap ? 'captain' : ''}">${isCap ? '🐋 ' : ''}${name}</div>`;
-                }).join('');
-                cardsHTML += `
-        <div class="group-card">
-            <div class="group-title">Team ${index + 1}</div>
-            <div class="group-members">${members}</div>
-        </div>`;
-            });
-        } else {
-            const pairItems = globalGeneratedGroups.map(group => {
-                const isCap1 = globalCaptains.includes(group[0]);
-                const isCap2 = globalCaptains.includes(group[1]);
-                return `
-            <div class="pair-row">
-                <span class="${isCap1 ? 'captain-text' : ''}">${isCap1 ? '🐋 ' : ''}${group[0]}</span>
-                <span class="pair-dash">⚡</span>
-                <span class="${isCap2 ? 'captain-text' : ''}">${isCap2 ? '🐋 ' : ''}${group[1]}</span>
-            </div>`;
-            }).join('');
-            cardsHTML = `<div class="pairs-grid">${pairItems}\n        </div>`;
+    async function publishToGoogleSheets() {
+        if (GOOGLE_SCRIPT_URL === "YOUR_WEB_APP_URL_HERE") {
+            alert("Please paste your Google Apps Script Web App URL into index.html first!");
+            return;
         }
 
-        const snippet = `
-    <!-- Tournament Entry -->
-    <div class="tournament-block">
-        <div class="tournament-header">
-            <h3>🏆 Tournament Name Here (${modeTitle})</h3>
-            <span class="tournament-date">Published: ${today}</span>
-        </div>
-        ${cardsHTML}
-    </div>`;
+        const titleInput = document.getElementById('tournamentTitleInput').value.trim();
+        const pinInput = document.getElementById('adminPinInput').value.trim();
+        const publishBtn = document.getElementById('publishBtn');
 
-        navigator.clipboard.writeText(snippet).then(() => {
-            const btn = document.querySelector('.publish-btn');
-            const originalText = btn.innerText;
-            btn.innerText = '✅ HTML Copied! Paste in results.html';
-            setTimeout(() => {
-                btn.innerText = originalText;
-            }, 3000);
-        });
+        if (!titleInput) {
+            alert("Please enter a Tournament Name before publishing!");
+            return;
+        }
+        if (!pinInput) {
+            alert("Please enter the Admin Password!");
+            return;
+        }
+
+        const formattedGroups = globalGeneratedGroups.map(group =>
+            group.map(name => ({
+                name: name,
+                isCaptain: globalCaptains.includes(name)
+            }))
+        );
+
+        const payload = {
+            pin: pinInput,
+            date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+            title: titleInput,
+            mode: currentMode,
+            data: formattedGroups
+        };
+
+        publishBtn.disabled = true;
+        publishBtn.innerText = "⏳ Publishing...";
+
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+
+            if (result.status === "success") {
+                publishBtn.style.background = "#2ed573";
+                publishBtn.innerText = "✅ Published! Live on Results Page";
+            } else {
+                alert("Error: " + result.message);
+                publishBtn.disabled = false;
+                publishBtn.innerText = "🚀 Publish Live to Website";
+            }
+        } catch (err) {
+            alert("Network error while publishing: " + err.message);
+            publishBtn.disabled = false;
+            publishBtn.innerText = "🚀 Publish Live to Website";
+        }
     }
 </script>
 
