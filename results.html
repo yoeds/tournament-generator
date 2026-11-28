@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Published Tournament Results</title>
+    <style>
+        :root {
+            --bg-color: #1e1e24;
+            --card-bg: #2a2a35;
+            --accent: #ff4757;
+            --text: #ffffff;
+            --text-muted: #a4b0be;
+            --gold: #ffca28;
+            --green: #2ed573;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-image: linear-gradient(rgba(30, 30, 36, 0.45), rgba(30, 30, 36, 0.45)), url(https://eog.gg/assets/games/sword-x-staff/kingdoms/aethyris.webp);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .navbar {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: rgba(26, 26, 32, 0.9);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #3d3d4e;
+            box-sizing: border-box;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: bold;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: #2a2a35;
+        }
+
+        .nav-link.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--text);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--gold);
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .discord-note {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .status-msg {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 30px 0;
+            font-size: 15px;
+        }
+
+        .tournament-block {
+            background: #1e1e26;
+            border: 1px solid #3d3d4e;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .tournament-block.is-active {
+            border-color: var(--gold);
+        }
+
+        .tournament-header {
+            width: 100%;
+            background: #23232d;
+            border: none;
+            color: var(--text);
+            padding: 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s;
+            box-sizing: border-box;
+        }
+
+        .tournament-header:hover {
+            background: #2f2f3d;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .header-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .header-title-row h3 {
+            margin: 0;
+            color: var(--gold);
+            font-size: 17px;
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-badge.active-badge {
+            background: rgba(46, 213, 115, 0.15);
+            color: var(--green);
+            border: 1px solid var(--green);
+        }
+
+        .status-badge.past-badge {
+            background: rgba(164, 176, 190, 0.12);
+            color: var(--text-muted);
+            border: 1px solid #4a4a5a;
+        }
+
+        .tournament-date {
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .chevron {
+            font-size: 14px;
+            color: var(--gold);
+            transition: transform 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .tournament-block.collapsed .chevron {
+            transform: rotate(-90deg);
+        }
+
+        .tournament-body {
+            padding: 16px 18px;
+            border-top: 1px solid #3d3d4e;
+        }
+
+        .tournament-block.collapsed .tournament-body {
+            display: none;
+        }
+
+        .group-card {
+            background-color: #141419;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--gold);
+        }
+
+        .group-title {
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .group-members {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .member-badge {
+            background: #2a2a35;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 14px;
+            flex: 1 1 calc(25% - 10px);
+            min-width: 110px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .member-badge.captain {
+            border: 1px solid var(--gold);
+            color: #ffe082;
+        }
+
+        .pairs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 700px) {
+            .pairs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pair-row {
+            display: flex;
+            align-items: center;
+            background-color: #141419;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid var(--gold);
+            box-sizing: border-box;
+        }
+
+        .pair-row span:nth-child(1),
+        .pair-row span:nth-child(3) {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .pair-row span:nth-child(1) { text-align: right; }
+        .pair-row span:nth-child(3) { text-align: left; }
+
+        .captain-text {
+            color: #ffe082;
+            font-weight: bold !important;
+        }
+
+        .pair-dash {
+            flex: 0 0 auto;
+            padding: 0 15px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .copy-btn {
+            width: 100%;
+            background: #2ed573;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 14px;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #26af5f;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-link">🎰 Team Generator</a>
+    <a href="results.html" class="nav-link active">📜 Published Results</a>
+</nav>
+
+<div class="container">
+    <h1>📜 Published Tournament Lineups 📜</h1>
+    <h2>Official Randomized Teams & Pairs</h2>
+
+    <div class="discord-note">
+        🔕 Players marked with 🔕 are not on Discord and need to be notified of their teams in game
+    </div>
+
+    <div id="publishedList">
+        <div class="status-msg">⏳ Loading published tournaments...</div>
+    </div>
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxEPDFsHtnuUbCrv5t4VuGqmzW-jrVfcvealKFQdoBC2SVh7BgYHtbDBVC9_RG179b/exec";
+    let loadedEntries = [];
+
+    function sanitizeDisplayName(name) {
+        return String(name).replace(/\s*\*+/g, " 🔕").trim();
+    }
+
+    function formatLocalDateTime(rawDate) {
+        const parsed = new Date(rawDate);
+        if (isNaN(parsed.getTime())) {
+            return rawDate;
+        }
+        return parsed.toLocaleString(undefined, {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            timeZoneName: 'short'
+        });
+    }
+
+    function toggleTournament(headerBtn) {
+        const block = headerBtn.closest('.tournament-block');
+        const isCollapsed = block.classList.toggle('collapsed');
+        headerBtn.setAttribute('aria-expanded', String(!isCollapsed));
+    }
+
+    function copyPublishedEntry(entryIndex, btnElement) {
+        const entry = loadedEntries[entryIndex];
+        if (!entry) return;
+
+        const entityName = entry.mode === 'group' ? 'Team' : 'Pair';
+        let textToCopy = `🎰 ${entry.title} (${entityName}s) 🎰\n`;
+
+        entry.data.forEach((group, idx) => {
+            const names = group.map(member => sanitizeDisplayName(member.name)).join(', ');
+            textToCopy += `\n${entityName} ${idx + 1}: ${names}`;
+        });
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalText = btnElement.innerText;
+            btnElement.innerText = '✅ Copied to Clipboard!';
+            setTimeout(() => {
+                btnElement.innerText = originalText;
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy text: ', err);
+            alert('Failed to copy to clipboard. Please check browser permissions.');
+        });
+    }
+
+    async function loadResults() {
+        const container = document.getElementById('publishedList');
+
+        try {
+            const response = await fetch(GOOGLE_SCRIPT_URL);
+            const result = await response.json();
+
+            if (result.status !== "success" || result.entries.length === 0) {
+                container.innerHTML = `<div class="status-msg">No tournaments published yet!</div>`;
+                return;
+            }
+
+            loadedEntries = result.entries;
+            container.innerHTML = "";
+
+            result.entries.forEach((entry, entryIndex) => {
+                const isLatest = entryIndex === 0;
+                const modeLabel = entry.mode === 'group' ? '4-Player Teams' : '2v2 Pairs';
+                const entityPlural = entry.mode === 'group' ? 'Teams' : 'Pairs';
+                const formattedTime = formatLocalDateTime(entry.date);
+                let contentHTML = "";
+
+                if (entry.mode === 'group') {
+                    entry.data.forEach((team, idx) => {
+                        const badges = team.map(member => {
+                            const cleanName = sanitizeDisplayName(member.name);
+                            return `<div class="member-badge ${member.isCaptain ? 'captain' : ''}">${member.isCaptain ? '🐋 ' : ''}${cleanName}</div>`;
+                        }).join('');
+
+                        contentHTML += `
+                            <div class="group-card">
+                                <div class="group-title">Team ${idx + 1}</div>
+                                <div class="group-members">${badges}</div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    const pairRows = entry.data.map(pair => {
+                        const p1 = pair[0];
+                        const p2 = pair[1];
+                        const cleanName1 = sanitizeDisplayName(p1.name);
+                        const cleanName2 = sanitizeDisplayName(p2.name);
+                        return `
+                            <div class="pair-row">
+                                <span class="${p1.isCaptain ? 'captain-text' : ''}">${p1.isCaptain ? '🐋 ' : ''}${cleanName1}</span>
+                                <span class="pair-dash">⚡</span>
+                                <span class="${p2.isCaptain ? 'captain-text' : ''}">${p2.isCaptain ? '🐋 ' : ''}${cleanName2}</span>
+                            </div>
+                        `;
+                    }).join('');
+
+                    contentHTML = `<div class="pairs-grid">${pairRows}</div>`;
+                }
+
+                const blockClasses = isLatest
+                    ? 'tournament-block is-active'
+                    : 'tournament-block collapsed';
+                const badgeHTML = isLatest
+                    ? '<span class="status-badge active-badge">Active</span>'
+                    : '<span class="status-badge past-badge">Past</span>';
+
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="${blockClasses}">
+                        <button type="button" class="tournament-header" aria-expanded="${isLatest}" onclick="toggleTournament(this)">
+                            <div class="header-left">
+                                <div class="header-title-row">
+                                    <h3>🏆 ${entry.title} (${modeLabel})</h3>
+                                    ${badgeHTML}
+                                </div>
+                                <span class="tournament-date">Published: ${formattedTime}</span>
+                            </div>
+                            <span class="chevron">▼</span>
+                        </button>
+                        <div class="tournament-body">
+                            ${contentHTML}
+                            <button type="button" class="copy-btn" onclick="copyPublishedEntry(${entryIndex}, this)">📋 Copy ${entityPlural} to Clipboard</button>
+                        </div>
+                    </div>
+                `);
+            });
+        } catch (err) {
+            container.innerHTML = `<div class="status-msg">❌ Failed to load results: ${err.message}</div>`;
+        }
+    }
+
+    loadResults();
+</script>
+
+</body>
+</html>
