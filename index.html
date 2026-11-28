@@ -692,11 +692,6 @@
     }
 
     async function publishToGoogleSheets() {
-        if (GOOGLE_SCRIPT_URL === "YOUR_WEB_APP_URL_HERE") {
-            alert("Please paste your Google Apps Script Web App URL into index.html first!");
-            return;
-        }
-
         const titleInput = document.getElementById('tournamentTitleInput').value.trim();
         const pinInput = document.getElementById('adminPinInput').value.trim();
         const publishBtn = document.getElementById('publishBtn');
@@ -719,7 +714,7 @@
 
         const payload = {
             pin: pinInput,
-            date: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
+            date: new Date().toISOString(),
             title: titleInput,
             mode: currentMode,
             data: formattedGroups
