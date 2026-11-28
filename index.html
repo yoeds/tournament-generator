@@ -28,10 +28,45 @@
             margin: 0;
             padding: 20px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
             min-height: 100vh;
             box-sizing: border-box;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            background: rgba(26, 26, 32, 0.9);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #3d3d4e;
+            box-sizing: border-box;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: bold;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--text);
+            background: #2a2a35;
+        }
+
+        .nav-link.active {
+            background: var(--accent);
+            color: #ffffff;
         }
 
         .container {
@@ -41,6 +76,7 @@
             padding: 30px;
             border-radius: 16px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
         }
 
         h1 {
@@ -226,7 +262,6 @@
             padding-top: 20px;
         }
 
-        /* 4-Player Group Styles */
         .group-card {
             background-color: #1a1a1a;
             border-radius: 8px;
@@ -266,7 +301,6 @@
             color: #ffe082;
         }
 
-        /* Two-Column Pairs Styles */
         .pairs-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -319,6 +353,14 @@
         .copy-wrapper {
             grid-column: 1 / -1;
             margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .copy-wrapper {
+                flex-direction: column;
+            }
         }
 
         .copy-btn {
@@ -328,9 +370,22 @@
         .copy-btn:hover {
             background: #26af5f;
         }
+
+        .publish-btn {
+            background: #1e90ff;
+        }
+
+        .publish-btn:hover {
+            background: #3742fa;
+        }
     </style>
 </head>
 <body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-link active">🎰 Team Generator</a>
+    <a href="results.html" class="nav-link">📜 Published Results</a>
+</nav>
 
 <div class="container">
     <h1>🎰 Tournament Team Generator 🎰</h1>
@@ -580,7 +635,8 @@
 
         resultsContainer.insertAdjacentHTML('beforeend', `
             <div class="copy-wrapper">
-                <button class="action-btn copy-btn" onclick="copyTeamsToClipboard()">📋 Copy ${entityName} to Clipboard</button>
+                <button class="action-btn copy-btn" onclick="copyTeamsToClipboard()">📋 Copy ${entityName} for Discord</button>
+                <button class="action-btn publish-btn" onclick="copyPublishHTML()">🌐 Copy HTML for Results Page</button>
             </div>
         `);
     }
@@ -598,13 +654,63 @@
         navigator.clipboard.writeText(textToCopy).then(() => {
             const btn = document.querySelector('.copy-btn');
             const originalText = btn.innerText;
-            btn.innerText = '✅ Copied to Clipboard!';
+            btn.innerText = '✅ Copied for Discord!';
             setTimeout(() => {
                 btn.innerText = originalText;
             }, 2000);
-        }).catch(err => {
-            console.error('Failed to copy text: ', err);
-            alert('Failed to copy to clipboard. Please check browser permissions.');
+        });
+    }
+
+    function copyPublishHTML() {
+        if (globalGeneratedGroups.length === 0) return;
+
+        const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        const modeTitle = currentMode === 'group' ? '4-Player Teams' : '2v2 Pairs';
+        let cardsHTML = '';
+
+        if (currentMode === 'group') {
+            globalGeneratedGroups.forEach((group, index) => {
+                const members = group.map(name => {
+                    const isCap = globalCaptains.includes(name);
+                    return `<div class="member-badge ${isCap ? 'captain' : ''}">${isCap ? '🐋 ' : ''}${name}</div>`;
+                }).join('');
+                cardsHTML += `
+        <div class="group-card">
+            <div class="group-title">Team ${index + 1}</div>
+            <div class="group-members">${members}</div>
+        </div>`;
+            });
+        } else {
+            const pairItems = globalGeneratedGroups.map(group => {
+                const isCap1 = globalCaptains.includes(group[0]);
+                const isCap2 = globalCaptains.includes(group[1]);
+                return `
+            <div class="pair-row">
+                <span class="${isCap1 ? 'captain-text' : ''}">${isCap1 ? '🐋 ' : ''}${group[0]}</span>
+                <span class="pair-dash">⚡</span>
+                <span class="${isCap2 ? 'captain-text' : ''}">${isCap2 ? '🐋 ' : ''}${group[1]}</span>
+            </div>`;
+            }).join('');
+            cardsHTML = `<div class="pairs-grid">${pairItems}\n        </div>`;
+        }
+
+        const snippet = `
+    <!-- Tournament Entry -->
+    <div class="tournament-block">
+        <div class="tournament-header">
+            <h3>🏆 Tournament Name Here (${modeTitle})</h3>
+            <span class="tournament-date">Published: ${today}</span>
+        </div>
+        ${cardsHTML}
+    </div>`;
+
+        navigator.clipboard.writeText(snippet).then(() => {
+            const btn = document.querySelector('.publish-btn');
+            const originalText = btn.innerText;
+            btn.innerText = '✅ HTML Copied! Paste in results.html';
+            setTimeout(() => {
+                btn.innerText = originalText;
+            }, 3000);
         });
     }
 </script>
